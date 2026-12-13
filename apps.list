@@ -38,13 +38,13 @@ cask | microsoft-azure-storage-explorer | off | Navegar em Storage Accounts
 cask | visual-studio-code     | on  | Editor
 cask | warp                   | on  | Terminal
 cask | claude                 | on  | Claude (app)
-cask | claude-code            | off | Claude Code no terminal
+cask | claude-code            | on  | Claude Code no terminal
 cask | ghostty                | off | Terminal leve, alternativa ao Warp
-cask | font-jetbrains-mono-nerd-font | off | Fonte com ícones para o terminal
+cask | font-jetbrains-mono-nerd-font | on  | Fonte com ícones para o terminal
 
 [Containers, bancos e APIs]
-cask | docker-desktop         | on  | Docker (CLI, compose e buildx)
-cask | orbstack               | off | Alternativa mais leve ao Docker Desktop (escolha um dos dois)
+cask | docker-desktop         | off | Alternativa ao OrbStack (escolha um dos dois)
+cask | orbstack               | on  | Docker (CLI, compose e buildx), mais leve que o Docker Desktop
 cask | beekeeper-studio       | on  | Cliente SQL
 cask | mongodb-compass        | on  | Cliente MongoDB
 cask | insomnia               | on  | Cliente HTTP
@@ -55,15 +55,15 @@ cask | temurin@{JAVA}         | on  | Java (JDK)
 cask | android-platform-tools | off | adb para celular Android físico (sem emulador)
 
 [Trabalho e dia a dia]
-cask | microsoft-teams        | on  | Teams
+cask | microsoft-teams        | off | Teams
 cask | thebrowsercompany-dia  | on  | Navegador Dia
 cask | raycast                | on  | Launcher, janelas e clipboard
 cask | alt-tab                | on  | Alt-tab com prévia das janelas
-cask | spotify                | on  | Música
-cask | instantview            | on  | Adaptador USB de vídeo (Silicon Motion)
+cask | spotify                | off | Música
+cask | instantview            | off | Adaptador USB de vídeo (Silicon Motion)
 cask | google-chrome          | off | Testar e depurar front-end no Chrome
 cask | figma                  | off | Design
-cask | slack                  | off | Chat
+cask | slack                  | on  | Chat
 cask | notion                 | off | Documentos
 cask | linear                 | off | Tarefas
 cask | 1password              | off | Gerenciador de senhas (guarde a senha do backup)

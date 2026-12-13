@@ -677,6 +677,7 @@ fi
 
 if ((!DRY)); then
   step_enabled apps && is_selected docker-desktop && MANUAL+=("Abra o Docker Desktop uma vez e aceite os termos")
+  step_enabled apps && is_selected orbstack && MANUAL+=("Abra o OrbStack uma vez para ativar o comando docker")
   step_enabled apps && is_selected raycast && MANUAL+=("Abra o Raycast e o AltTab uma vez e libere as permissões que pedirem")
   step_enabled apps && is_selected instantview && MANUAL+=("InstantView: libere 'Gravação de Tela' para ele na primeira vez")
   MANUAL+=("Pencil: baixe em https://pencil.dev (não está no Homebrew)")
