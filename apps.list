@@ -17,22 +17,22 @@ brew | gh                     | on  | GitHub pelo terminal
 brew | asdf                   | on  | Gerencia as versões de Node e Go
 brew | chezmoi                | on  | Dotfiles
 brew | age                    | on  | Criptografia do env-vault.sh
-brew | jq                     | off | Ler e filtrar JSON no terminal
-brew | direnv                 | off | Carrega o .envrc ao entrar na pasta do projeto
-brew | mkcert                 | off | HTTPS válido em localhost
-brew | cloudflared            | off | Túnel para testar webhooks na sua máquina
-brew | gitleaks               | off | Acha segredos commitados por engano
-brew | shellcheck             | off | Aponta erros em scripts shell
+brew | jq                     | on  | Ler e filtrar JSON no terminal
+brew | direnv                 | on  | Carrega o .envrc ao entrar na pasta do projeto
+brew | mkcert                 | on  | HTTPS válido em localhost
+brew | cloudflared            | on  | Túnel para testar webhooks na sua máquina
+brew | gitleaks               | on  | Acha segredos commitados por engano
+brew | shellcheck             | on  | Aponta erros em scripts shell
 
 [Kubernetes e Azure]
 cask | azure-cli              | on  | Azure pelo terminal (az)
 brew | kubernetes-cli         | on  | kubectl
 brew | k9s                    | on  | Painel do cluster no terminal
 brew | kubectx                | on  | Troca de cluster (kubectx) e namespace (kubens)
-brew | Azure/kubelogin/kubelogin | off | Login do kubectl em AKS com Entra ID
-brew | helm                   | off | Pacotes do Kubernetes
-brew | stern                  | off | Logs de vários pods ao mesmo tempo
-cask | microsoft-azure-storage-explorer | off | Navegar em Storage Accounts
+brew | Azure/kubelogin/kubelogin | on  | Login do kubectl em AKS com Entra ID
+brew | helm                   | on  | Pacotes do Kubernetes
+brew | stern                  | on  | Logs de vários pods ao mesmo tempo
+cask | microsoft-azure-storage-explorer | on  | Navegar em Storage Accounts
 
 [Editor, terminal e IA]
 cask | visual-studio-code     | on  | Editor
@@ -48,8 +48,8 @@ cask | orbstack               | on  | Docker (CLI, compose e buildx), mais leve 
 cask | beekeeper-studio       | on  | Cliente SQL
 cask | mongodb-compass        | on  | Cliente MongoDB
 cask | insomnia               | on  | Cliente HTTP
-brew | mongosh                | off | Shell do MongoDB
-brew | libpq                  | off | psql e pg_dump sem instalar o Postgres
+brew | mongosh                | on  | Shell do MongoDB
+brew | libpq                  | on  | psql e pg_dump sem instalar o Postgres
 cask | redis-insight          | off | Cliente Redis
 cask | temurin@{JAVA}         | on  | Java (JDK)
 cask | android-platform-tools | off | adb para celular Android físico (sem emulador)
@@ -73,13 +73,13 @@ cask | appcleaner             | off | Desinstala apps sem deixar restos
 cask | stats                  | off | CPU, memória e rede na barra de menus
 
 [Produtividade no terminal]
-brew | fzf                    | off | Busca no histórico (Ctrl+R) e em arquivos
-brew | zoxide                 | off | cd que lembra das pastas (z projeto)
+brew | fzf                    | on  | Busca no histórico (Ctrl+R) e em arquivos
+brew | zoxide                 | on  | cd que lembra das pastas (z projeto)
 brew | eza                    | off | ls com cores e git
-brew | bat                    | off | cat com cores
-brew | ripgrep                | off | Busca em código (rg)
+brew | bat                    | on  | cat com cores
+brew | ripgrep                | on  | Busca em código (rg)
 brew | fd                     | off | find mais simples
-brew | lazygit                | off | Git em tela cheia no terminal
-brew | git-delta              | off | Diffs do git mais legíveis
-brew | btop                   | off | Monitor de processos
-brew | tlrc                   | off | Exemplos de uso de comandos (tldr)
+brew | lazygit                | on  | Git em tela cheia no terminal
+brew | git-delta              | on  | Diffs do git mais legíveis
+brew | btop                   | on  | Monitor de processos
+brew | tlrc                   | on  | Exemplos de uso de comandos (tldr)
