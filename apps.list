@@ -1,0 +1,85 @@
+# =============================================================================
+#  apps.list — catálogo de apps e ferramentas instalados pelo setup.sh
+#
+#  Formato:  tipo | nome | on/off | descrição
+#    tipo    brew = ferramenta de terminal   cask = aplicativo
+#    nome    nome no Homebrew (confira com: brew search <nome>)
+#    on/off  on = já vem marcado no modo "Recomendado"
+#  [Nome]    começa um grupo novo
+#
+#  Para instalar um app novo: adicione uma linha aqui e rode ./setup.sh --etapa apps
+#  {JAVA} é trocado por JAVA_VERSION do config.sh.
+# =============================================================================
+
+[Base de desenvolvimento]
+brew | git                    | on  | Git atualizado
+brew | gh                     | on  | GitHub pelo terminal
+brew | asdf                   | on  | Gerencia as versões de Node e Go
+brew | chezmoi                | on  | Dotfiles
+brew | age                    | on  | Criptografia do env-vault.sh
+brew | jq                     | off | Ler e filtrar JSON no terminal
+brew | direnv                 | off | Carrega o .envrc ao entrar na pasta do projeto
+brew | mkcert                 | off | HTTPS válido em localhost
+brew | cloudflared            | off | Túnel para testar webhooks na sua máquina
+brew | gitleaks               | off | Acha segredos commitados por engano
+brew | shellcheck             | off | Aponta erros em scripts shell
+
+[Kubernetes e Azure]
+cask | azure-cli              | on  | Azure pelo terminal (az)
+brew | kubernetes-cli         | on  | kubectl
+brew | k9s                    | on  | Painel do cluster no terminal
+brew | kubectx                | on  | Troca de cluster (kubectx) e namespace (kubens)
+brew | Azure/kubelogin/kubelogin | off | Login do kubectl em AKS com Entra ID
+brew | helm                   | off | Pacotes do Kubernetes
+brew | stern                  | off | Logs de vários pods ao mesmo tempo
+cask | microsoft-azure-storage-explorer | off | Navegar em Storage Accounts
+
+[Editor, terminal e IA]
+cask | visual-studio-code     | on  | Editor
+cask | warp                   | on  | Terminal
+cask | claude                 | on  | Claude (app)
+cask | claude-code            | off | Claude Code no terminal
+cask | ghostty                | off | Terminal leve, alternativa ao Warp
+cask | font-jetbrains-mono-nerd-font | off | Fonte com ícones para o terminal
+
+[Containers, bancos e APIs]
+cask | docker-desktop         | on  | Docker (CLI, compose e buildx)
+cask | orbstack               | off | Alternativa mais leve ao Docker Desktop (escolha um dos dois)
+cask | beekeeper-studio       | on  | Cliente SQL
+cask | mongodb-compass        | on  | Cliente MongoDB
+cask | insomnia               | on  | Cliente HTTP
+brew | mongosh                | off | Shell do MongoDB
+brew | libpq                  | off | psql e pg_dump sem instalar o Postgres
+cask | redis-insight          | off | Cliente Redis
+cask | temurin@{JAVA}         | on  | Java (JDK)
+cask | android-platform-tools | off | adb para celular Android físico (sem emulador)
+
+[Trabalho e dia a dia]
+cask | microsoft-teams        | on  | Teams
+cask | thebrowsercompany-dia  | on  | Navegador Dia
+cask | raycast                | on  | Launcher, janelas e clipboard
+cask | alt-tab                | on  | Alt-tab com prévia das janelas
+cask | spotify                | on  | Música
+cask | instantview            | on  | Adaptador USB de vídeo (Silicon Motion)
+cask | google-chrome          | off | Testar e depurar front-end no Chrome
+cask | figma                  | off | Design
+cask | slack                  | off | Chat
+cask | notion                 | off | Documentos
+cask | linear                 | off | Tarefas
+cask | 1password              | off | Gerenciador de senhas (guarde a senha do backup)
+cask | bitwarden              | off | Gerenciador de senhas gratuito
+cask | google-drive           | off | 2ª nuvem para o backup das envs
+cask | appcleaner             | off | Desinstala apps sem deixar restos
+cask | stats                  | off | CPU, memória e rede na barra de menus
+
+[Produtividade no terminal]
+brew | fzf                    | off | Busca no histórico (Ctrl+R) e em arquivos
+brew | zoxide                 | off | cd que lembra das pastas (z projeto)
+brew | eza                    | off | ls com cores e git
+brew | bat                    | off | cat com cores
+brew | ripgrep                | off | Busca em código (rg)
+brew | fd                     | off | find mais simples
+brew | lazygit                | off | Git em tela cheia no terminal
+brew | git-delta              | off | Diffs do git mais legíveis
+brew | btop                   | off | Monitor de processos
+brew | tlrc                   | off | Exemplos de uso de comandos (tldr)
