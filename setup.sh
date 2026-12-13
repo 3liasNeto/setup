@@ -420,7 +420,7 @@ etapa_shell() {
   if [[ -f "$DIR/limpar-mac.sh" ]]; then
     append_once "$zshrc" "local-bin" 'export PATH="$HOME/.local/bin:$PATH"'
     if ((DRY)); then info "(simulação) criaria o comando limpar-mac em ~/.local/bin"
-    elif "$DIR/limpar-mac.sh" --instalar >/dev/null; then ok "  Comando limpar-mac criado em ~/.local/bin"
+    elif bash "$DIR/limpar-mac.sh" --instalar >/dev/null; then ok "  Comando limpar-mac criado em ~/.local/bin"
     else fail "Não criei o comando limpar-mac. Rode: ./limpar-mac.sh --instalar"
     fi
   fi
