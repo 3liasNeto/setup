@@ -59,7 +59,7 @@ cask | microsoft-teams        | off | Teams
 cask | thebrowsercompany-dia  | on  | Navegador Dia
 cask | raycast                | on  | Launcher, janelas e clipboard
 cask | alt-tab                | on  | Alt-tab com prévia das janelas
-cask | spotify                | off | Música
+cask | spotify                | on  | Música
 cask | instantview            | off | Adaptador USB de vídeo (Silicon Motion)
 cask | google-chrome          | off | Testar e depurar front-end no Chrome
 cask | figma                  | off | Design
