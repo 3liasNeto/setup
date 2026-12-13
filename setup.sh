@@ -365,6 +365,15 @@ etapa_apps() {
     if [[ "${item%% *}" == cask ]]; then FAILED+=("App ${item#* }: tente  brew install --cask ${item#* }")
     else FAILED+=("Ferramenta ${item#* }: tente  brew install ${item#* }"); fi
   done
+
+  # Comando 'code' no terminal: o Homebrew já cria; se faltar, cria o atalho aqui
+  local vscode="/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code"
+  if ((!DRY)) && is_selected visual-studio-code && [[ -x "$vscode" ]]; then
+    if have code; then ok "  Comando code disponível no terminal"
+    elif ln -sf "$vscode" "$(brew --prefix)/bin/code"; then ok "  Comando code criado no terminal"
+    else FAILED+=("Comando code: no VS Code, Cmd+Shift+P → Shell Command: Install 'code' command in PATH")
+    fi
+  fi
   ((${#still[@]} == 0))
 }
 
@@ -420,7 +429,7 @@ etapa_shell() {
   if [[ -f "$DIR/limpar-mac.sh" ]]; then
     append_once "$zshrc" "local-bin" 'export PATH="$HOME/.local/bin:$PATH"'
     if ((DRY)); then info "(simulação) criaria o comando limpar-mac em ~/.local/bin"
-    elif "$DIR/limpar-mac.sh" --instalar >/dev/null; then ok "  Comando limpar-mac criado em ~/.local/bin"
+    elif bash "$DIR/limpar-mac.sh" --instalar >/dev/null; then ok "  Comando limpar-mac criado em ~/.local/bin"
     else fail "Não criei o comando limpar-mac. Rode: ./limpar-mac.sh --instalar"
     fi
   fi
