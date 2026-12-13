@@ -16,7 +16,6 @@ brew | git                    | on  | Git atualizado
 brew | gh                     | on  | GitHub pelo terminal
 brew | asdf                   | on  | Gerencia as versões de Node e Go
 brew | chezmoi                | on  | Dotfiles
-brew | age                    | on  | Criptografia do env-vault.sh
 brew | jq                     | on  | Ler e filtrar JSON no terminal
 brew | direnv                 | on  | Carrega o .envrc ao entrar na pasta do projeto
 brew | mkcert                 | on  | HTTPS válido em localhost
@@ -66,9 +65,9 @@ cask | figma                  | off | Design
 cask | slack                  | on  | Chat
 cask | notion                 | off | Documentos
 cask | linear                 | off | Tarefas
-cask | 1password              | off | Gerenciador de senhas (guarde a senha do backup)
+cask | 1password              | off | Gerenciador de senhas
 cask | bitwarden              | off | Gerenciador de senhas gratuito
-cask | google-drive           | off | 2ª nuvem para o backup das envs
+cask | google-drive           | off | Google Drive no Finder
 cask | appcleaner             | off | Desinstala apps sem deixar restos
 cask | stats                  | off | CPU, memória e rede na barra de menus
 

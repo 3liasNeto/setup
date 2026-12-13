@@ -1,6 +1,6 @@
 # shellcheck shell=bash
 # =============================================================================
-#  lib.sh — funções compartilhadas por env-vault.sh e azure-env.sh
+#  lib.sh — mensagens, perguntas e menus usados pelo setup.sh
 # =============================================================================
 
 die()  { echo -e "\033[1;31m✖ $*\033[0m" >&2; exit 1; }
@@ -8,55 +8,6 @@ ok()   { echo -e "\033[1;32m✔ $*\033[0m"; }
 warn() { echo -e "\033[1;33m⚠ $*\033[0m"; }
 bad()  { echo -e "\033[1;31m✖ $*\033[0m"; }
 title(){ echo -e "\n\033[1;34m$*\033[0m"; }
-
-# Monta FIND_ARGS a partir de PRUNE_DIRS / ENV_PATTERNS / EXCLUDE_PATTERNS
-build_find_args() {
-  local i
-  FIND_ARGS=( '(' )
-  for i in "${!PRUNE_DIRS[@]}"; do
-    (( i > 0 )) && FIND_ARGS+=( -o ); FIND_ARGS+=( -name "${PRUNE_DIRS[$i]}" )
-  done
-  FIND_ARGS+=( ')' -prune -o -type f '(' )
-  for i in "${!ENV_PATTERNS[@]}"; do
-    (( i > 0 )) && FIND_ARGS+=( -o ); FIND_ARGS+=( -name "${ENV_PATTERNS[$i]}" )
-  done
-  FIND_ARGS+=( ')' )
-  for i in "${EXCLUDE_PATTERNS[@]}"; do FIND_ARGS+=( ! -name "$i" ); done
-  FIND_ARGS+=( -print )
-}
-
-# Arquivos de segredo dentro de uma pasta (caminhos absolutos)
-find_secret_files() {
-  build_find_args
-  [[ -d "$1" ]] && find "$1" "${FIND_ARGS[@]}" | sort
-}
-
-# "Documents/api/.env" → "api/.env"  |  fora dos projetos → "_home/..."
-strip_project_dir() {
-  local p="$1" prefix d
-  for d in "${PROJECT_DIRS[@]}"; do
-    prefix="${d#"$HOME"/}/"
-    if [[ "$p" == "$prefix"* ]]; then echo "${p#"$prefix"}"; return; fi
-  done
-  echo "_home/$p"
-}
-
-# ---------- Repos do Azure (AZURE_REPOS no config.sh) ------------------------
-# Entrada "Documents/x"        → vault padrão (AZURE_VAULT)
-# Entrada "Documents/x=kv-abc" → vault específico
-azure_entries() { for e in ${AZURE_REPOS[@]+"${AZURE_REPOS[@]}"}; do echo "$e"; done; }
-entry_path()    { echo "${1%%=*}"; }
-entry_vault()   { [[ "$1" == *=* ]] && echo "${1#*=}" || echo "$AZURE_VAULT"; }
-
-is_azure_file() { # $1 = caminho relativo à home
-  local e p
-  while IFS= read -r e; do
-    [[ -z "$e" ]] && continue
-    p=$(entry_path "$e")
-    [[ "$1" == "$p" || "$1" == "$p/"* ]] && return 0
-  done < <(azure_entries)
-  return 1
-}
 
 # ---------- Perguntas (usadas pelo setup.sh) ---------------------------------
 # Com AUTO=1, ou sem terminal para responder, vale a resposta padrão.

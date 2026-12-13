@@ -681,8 +681,6 @@ if ((!DRY)); then
   step_enabled apps && is_selected raycast && MANUAL+=("Abra o Raycast e o AltTab uma vez e libere as permissões que pedirem")
   step_enabled apps && is_selected instantview && MANUAL+=("InstantView: libere 'Gravação de Tela' para ele na primeira vez")
   MANUAL+=("Pencil: baixe em https://pencil.dev (não está no Homebrew)")
-  MANUAL+=("Envs pessoais:  ./env-vault.sh restore      (quando o iCloud sincronizar)")
-  MANUAL+=("Envs do trabalho:  ./azure-env.sh load-all  (depois do az login)")
   step_enabled shell && MANUAL+=("Feche e abra o terminal (ou rode: exec zsh)")
 fi
 if ((${#MANUAL[@]} > 0)); then
