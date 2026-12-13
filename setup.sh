@@ -83,6 +83,11 @@ run_quiet() { # $1 = rótulo, resto = comando
     info "$label..."
     "$@" 2>&1 | tee "$out"
     rc=${PIPESTATUS[0]}
+  elif [[ "${AO_VIVO:-0}" == 1 ]]; then
+    # Em primeiro plano e sem animação: o comando pode pedir a senha do Mac
+    echo -e "  \033[1m$label\033[0m"
+    "$@" 2>&1 | tee "$out" | sed 's/^/      /'
+    rc=${PIPESTATUS[0]}
   else
     t0=$SECONDS
     "$@" > "$out" 2>&1 < /dev/null &
@@ -99,7 +104,7 @@ run_quiet() { # $1 = rótulo, resto = comando
     ok "  $label"
   else
     bad "  $label (falhou)"
-    tail -n 6 "$out" | sed 's/^/      /'
+    [[ "${AO_VIVO:-0}" == 1 ]] || tail -n 6 "$out" | sed 's/^/      /'
   fi
   LAST_OUT=$(cat "$out"); rm -f "$out"
   return "$rc"
@@ -319,12 +324,12 @@ install_app() { # $1 = tipo, $2 = nome
     run_quiet "$short" brew install "$name"
   else
     if grep -qxF "$short" <<< "$INSTALLED_CASKS"; then ok "  $short (já instalado)"; return 0; fi
-    # Alguns apps pedem senha de administrador: renova antes para não travar no meio
-    ((DRY)) || sudo -n true 2>/dev/null || sudo -v
-    run_quiet "$short" brew install --cask "$name" && return 0
+    # Apps rodam à vista: alguns pedem a senha do Mac no meio da instalação
+    # (o Homebrew não reaproveita a senha digitada no começo)
+    AO_VIVO=1 run_quiet "$short" brew install --cask "$name" && return 0
     # App já estava em /Applications sem ter vindo do Homebrew: passa a ser gerenciado por ele
     if grep -q "already an App at" <<< "$LAST_OUT"; then
-      run_quiet "$short (adotando o app que já existe)" brew install --cask --adopt "$name"
+      AO_VIVO=1 run_quiet "$short (adotando o app que já existe)" brew install --cask --adopt "$name"
     else
       return 1
     fi
@@ -347,6 +352,7 @@ etapa_apps() {
   INSTALLED_CASKS=$(brew list --cask -1 2>/dev/null)
   total=$(count_selected)
   info "$total item(ns) selecionado(s). Apps grandes podem levar alguns minutos cada."
+  info "Se aparecer 'Password:', digite a senha do Mac e Enter (ela não aparece na tela)."
 
   for ((i = 0; i < ${#A_NAME[@]}; i++)); do
     [[ "${A_ON[$i]}" == 1 ]] || continue
