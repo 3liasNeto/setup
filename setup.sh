@@ -416,6 +416,15 @@ etapa_shell() {
   if have direnv || is_selected direnv; then append_once "$zshrc" "direnv" 'command -v direnv >/dev/null && eval "$(direnv hook zsh)"'; fi
   ((DRY)) || ok "  .zshrc configurado"
 
+  # Comando 'limpar-mac' disponível em qualquer pasta
+  if [[ -f "$DIR/limpar-mac.sh" ]]; then
+    append_once "$zshrc" "local-bin" 'export PATH="$HOME/.local/bin:$PATH"'
+    if ((DRY)); then info "(simulação) criaria o comando limpar-mac em ~/.local/bin"
+    elif "$DIR/limpar-mac.sh" --instalar >/dev/null; then ok "  Comando limpar-mac criado em ~/.local/bin"
+    else fail "Não criei o comando limpar-mac. Rode: ./limpar-mac.sh --instalar"
+    fi
+  fi
+
   if [[ "${SHELL:-}" != */zsh ]]; then
     info "Trocando o shell padrão para zsh (pode pedir sua senha)"
     run chsh -s /bin/zsh || fail "Não troquei o shell padrão. Rode: chsh -s /bin/zsh"

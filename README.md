@@ -44,4 +44,5 @@ próximo Mac já vir com a mesma seleção.
 | Quando                       | Comando                                             |
 |------------------------------|-----------------------------------------------------|
 | Instalar um app novo         | adicione uma linha no `apps.list` e rode `./setup.sh --etapa apps` |
-| Liberar espaço em disco      | `./limpar-mac.sh` (simula) e `./limpar-mac.sh --executar` |
+| Liberar espaço em disco      | `limpar-mac` (simula) e `limpar-mac --executar`, de qualquer pasta |
+| Criar o comando `limpar-mac` | `./limpar-mac.sh --instalar` (o setup já faz isso na etapa do terminal) |
