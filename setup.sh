@@ -537,6 +537,10 @@ etapa_contas() {
     gh auth login --hostname github.com --git-protocol ssh --web || fail "Login no GitHub não terminou. Rode: gh auth login"
   else MANUAL+=("gh auth login        → GitHub (envia sua chave SSH)")
   fi
+  # Faz 'git clone https://github.com/...' usar o login do gh em vez de pedir senha
+  if have gh && gh auth status &>/dev/null; then
+    gh auth setup-git &>/dev/null && ok "  git clone por HTTPS usa o login do GitHub"
+  fi
 
   if ! have az; then MANUAL+=("Azure: instale o azure-cli e rode  az login")
   elif az account show &>/dev/null; then ok "  Azure: já logado"
