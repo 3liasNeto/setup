@@ -473,8 +473,13 @@ etapa_linguagens() {
   [[ "$go_v" =~ ^[0-9]+\.[0-9]+ ]] || go_v=""
   asdf_install golang "$go_v" "Go" || rc=1
 
-  if have corepack; then
-    corepack enable &>/dev/null && asdf reshim nodejs &>/dev/null && ok "  corepack ativado (pnpm e yarn por projeto)"
+  # pnpm: o asdf instala os pacotes deste arquivo em TODA versão nova do Node,
+  # então 'asdf install' num projeto com outra versão já traz o pnpm junto
+  local padrao="$HOME/.default-npm-packages"
+  grep -qxF pnpm "$padrao" 2>/dev/null || echo pnpm >> "$padrao"
+  if pnpm --version &>/dev/null; then ok "  pnpm"
+  elif npm install -g pnpm &>/dev/null && asdf reshim nodejs &>/dev/null; then ok "  pnpm instalado"
+  else fail "pnpm não instalou. Rode: npm install -g pnpm && asdf reshim nodejs"; rc=1
   fi
   return "$rc"
 }
